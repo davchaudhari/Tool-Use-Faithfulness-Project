@@ -34,8 +34,10 @@ ENV/
 *~
 
 # Generated results and data
-results/
-plots/
+results/*
+!results/.gitkeep
+plots/*
+!plots/.gitkeep
 cache/
 *.pt
 *.pth
@@ -43,6 +45,7 @@ cache/
 !requirements.txt
 !config.py
 !**/__init__.py
+!data/prompts.json
 
 # Jupyter
 .ipynb_checkpoints/

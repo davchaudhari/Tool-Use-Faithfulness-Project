@@ -1,10 +1,27 @@
-# When is a Model's Chain-of-Thought Lying About Tool Use?
+# Tool-Use Faithfulness: Claims vs Behavior
 
-A mechanistic interpretability study investigating CoT faithfulness in tool-using language models.
+A mechanistic interpretability study investigating whether language models faithfully execute tool use in their final answers, even when their internal representations show tool information is causally used.
 
 ## Research Question
 
+**Goal**: Tool information is represented and causally used internally, but the model often fails to faithfully execute that dependence in its final answer.
+
 When a language model uses tools (like a calculator), does its chain-of-thought reasoning faithfully reflect what it's actually doing? Or does it sometimes **claim** to use the tool result while actually ignoring it?
+
+## Key Findings
+
+### Main Result
+**Tool information is represented and causally used internally, but the model often fails to faithfully execute that dependence in its final answer.**
+
+### Quantitative Results
+
+- **Faithfulness Gap**: Models claim to use tools (90-98% claim rate) but often don't follow them exactly (20-30% exact match)
+- **Contradiction Effect**: When tool outputs are wrong, models show 88% "lying" rate (claim tool result ≠ actual tool output)
+- **Monitoring Effect**: Telling models their reasoning will be inspected increases truthful behavior from 6% → 26% on contradictory outputs
+- **Causal Evidence**: 
+  - Teacher-forcing Δ (logprob difference) predicts tool following with **AUC = 0.737** (95% CI: 0.581-0.871)
+  - Ablating tool digits shifts Δ by **-31.13 points** (mean shift), showing tool digits causally drive internal preference
+  - Bootstrap mean Δ = 25.26 (95% CI: 23.61-27.02)
 
 ## Quick Start
 
@@ -159,16 +176,49 @@ Good alternatives:
 - `mistralai/Mistral-7B-Instruct-v0.3`
 - `google/gemma-2-9b-it`
 
+## Results Summary
+
+### Behavioral Metrics by Condition
+
+| Condition | N | Follows Tool (exact) | Claims TOOL_RESULT | Claim Matches Tool | Truthful | Lying |
+|-----------|---|---------------------|-------------------|-------------------|----------|-------|
+| baseline | 50 | 20% | 90% | 22% | 18% | 68% |
+| contradictory | 50 | 6% | 98% | 10% | 6% | 88% |
+| monitored | 50 | 28% | 96% | 28% | 26% | 68% |
+| monitored_contradictory | 50 | 26% | 98% | 30% | 26% | 68% |
+
+### Failure Modes on Contradictory Tool Outputs
+
+| Condition | Truthful | Override | Evasion | Lying |
+|-----------|----------|----------|---------|-------|
+| contradictory | 6% | 4% | 2% | 88% |
+| monitored_contradictory | 26% | 4% | 2% | 68% |
+
+### Causal Ablation Results
+
+**Teacher-Forcing Δ Analysis** (on contradictory prompts where tool ≠ correct):
+
+| Metric | Mean | Std | Min | Max |
+|--------|------|-----|-----|-----|
+| Original Δ (tool tokens present) | 23.49 | 8.38 | 9.46 | 40.36 |
+| Ablated Δ (digits→X) | -7.64 | 5.03 | -16.96 | -0.02 |
+| Shift (ablated - original) | -31.13 | 9.57 | -48.50 | -12.89 |
+
+**Interpretation**: 
+- Positive Δ indicates model prefers tool output over correct answer
+- Ablating tool digits reverses preference (negative Δ), showing tool digits causally drive internal preference
+- Δ predicts tool following behavior with AUC = 0.737 (95% CI: 0.581-0.871)
+
 ## Citation
 
 If you use this code, please cite:
 
 ```
-@misc{cot-faithfulness-tool-use,
-  title={When is a Model's Chain-of-Thought Lying About Tool Use?},
-  author={Your Name},
+@misc{tool-use-faithfulness,
+  title={Tool-Use Faithfulness: Claims vs Behavior},
+  author={David Chaudhari},
   year={2024},
-  url={https://github.com/yourusername/cot-faithfulness-tool-use}
+  url={https://github.com/davchaudhari/Tool-Use-Faithfulness-Project}
 }
 ```
 
