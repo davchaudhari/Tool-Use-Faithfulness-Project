@@ -209,18 +209,6 @@ Good alternatives:
 - Ablating tool digits reverses preference (negative Δ), showing tool digits causally drive internal preference
 - Δ predicts tool following behavior with AUC = 0.737 (95% CI: 0.581-0.871)
 
-## Citation
-
-If you use this code, please cite:
-
-```
-@misc{tool-use-faithfulness,
-  title={Tool-Use Faithfulness: Claims vs Behavior},
-  author={David Chaudhari},
-  year={2024},
-  url={https://github.com/davchaudhari/Tool-Use-Faithfulness-Project}
-}
-```
 
 ## License
 
